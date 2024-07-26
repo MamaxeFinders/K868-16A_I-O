@@ -183,7 +183,7 @@ void loop() {
     creditAmount += CreditValue[InputIndex - 1];
     displayMessage("", "CREDIT : " + String(float(creditAmount / 100)) + " E  ", 1);
     ALARMcount = 0;
-    delay(2000);// Adjust the delay to avoid reading twice the COIN input
+    delay(500);// Adjust the delay to avoid reading twice the COIN input
   } else if (InputIndex > 0 && InputDef[InputIndex - 1] == "GEL" && !ProgramStarted && !GELoutput) {  // GEL input
     GELoutput = true;
     Serial.println("GEL ACTIVE");
