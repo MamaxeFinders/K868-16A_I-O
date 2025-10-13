@@ -8,7 +8,7 @@
 String GOOGLE_SCRIPT_ID = "AKfycbziCv5KrLd04WmRT_k1B10jjVmOscfB7w6_DkPbByOzOITigoVcK06lYO42ExSkvbdJ";
 WiFiManager wm;
 
-#define CONNECTION_RETRY_DELAY 500   // Retry every 5 seconds in ms
+#define CONNECTION_RETRY_DELAY 2000   // Retry every 5 seconds in ms
 // RS485 setup with ESp32
 HardwareSerial RS485Serial_1(1); // Use UART1 for RS485 module 1
 HardwareSerial RS485Serial_2(2); // Use UART2 for RS485 module 2
@@ -17,6 +17,7 @@ HardwareSerial RS485Serial_2(2); // Use UART2 for RS485 module 2
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 String message = "Pas de message";
 void setup() {
+  pinMode(0, INPUT_PULLUP);
   Serial.begin(115200);
   RS485Serial_1.begin(9600, SERIAL_8N1, 16, -1); //16 <= Relay5
   RS485Serial_2.begin(9600, SERIAL_8N1, 17, -1); //25 <= Relay4
